@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["594N82AW44.com.hiroyaapps.tabilog"],
+        "components": [
+          {
+            "/": "/my-app/apps/day07-tabilog/*",
+            "?": { "trip": "?*" },
+            "comment": "旅の足跡：旅行の共有リンク（?trip=…）だけをアプリで開く"
+          }
+        ]
+      }
+    ]
+  }
+}
