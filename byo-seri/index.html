@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a0d22">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="秒の競り">
+<meta property="og:description" content="いちばん長く押した人が勝ち。4人で遊ぶ時間オークション">
+<title>秒の競り</title>
+<meta name="claude:search" content="4人用の時間オークションゲーム。ボタンを押し続けた秒数が入札額になり、いちばん長く押した人がバッジを取る。1台のスマホ・タブレット・PCで1〜4人が遊べ、4人それぞれのスマホでも通信対戦できる。足りない席はCPUが入る。ワインレッドの画面に大きな丸ボタンが並ぶ。心理戦、パーティーゲーム、タイムオークション。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#4a0d22;--deep:#34071a;--panel:#661733;--ink:#fff3e6;--soft:#f0c4c4;--hot:#ffd23f;--c0:#ff8261;--c1:#ffd23f;--c2:#6fd3ff;--c3:#b5e86a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:manipulation;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h2{font-size:22px}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{background:var(--hot);color:#34071a;font-weight:900;font-size:18px;min-height:56px;padding:0 28px;border-radius:28px}
+.sub{background:var(--panel);min-height:44px;padding:0 18px;border-radius:22px;font-weight:700}
+.dome{border-radius:50%;background:radial-gradient(circle at 38% 28%,#fff8 0 6%,#0000 26%),var(--c);box-shadow:0 16px 0 color-mix(in srgb,var(--c) 55%,#000),0 22px 0 8px var(--deep);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;color:#34071a;transition:transform .07s,box-shadow .07s;display:grid;place-content:center;text-align:center;aspect-ratio:1;padding:0}
+.dome.on{transform:translateY(13px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#000),0 9px 0 8px var(--deep);filter:brightness(1.12)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="home">
+<style>
+#home{max-width:1080px;margin:auto;padding:28px 20px 56px;display:grid;gap:32px}
+#home h1{font-size:clamp(44px,11vw,76px)}
+.top{display:grid;gap:28px;justify-items:center;text-align:center}
+.lead{font-size:17px;max-width:30em;margin-top:12px}
+#try{width:min(230px,58vw);font-size:17px;font-weight:900;line-height:1.35;margin-bottom:26px}
+#try b{display:block;font:400 34px/1.2 "Dela Gothic One",sans-serif}
+.set label{font-weight:700;display:grid;gap:6px;text-align:left}#me,#code{width:100%;font-size:18px;min-height:52px;border:0;border-radius:12px;padding:0 14px;background:var(--ink);color:var(--deep);font-weight:700}#joinf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}#err{color:var(--hot);font-weight:700}#err:empty{display:none}.one1{display:grid;gap:18px;width:100%;max-width:560px;margin-inline:auto;text-align:center}.top .set{width:100%;max-width:460px}
+.set{display:grid;gap:20px;align-content:start}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:900;padding:0;margin-bottom:8px}
+.opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.opts button{background:var(--panel);min-height:52px;border-radius:12px;padding:6px;font-weight:700;line-height:1.3}
+.opts small{display:block;font-size:13px;font-weight:500}
+.opts [aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.names input{width:100%;font-size:16px;min-height:48px;border:0;border-radius:12px;padding:0 12px;background:var(--c);color:#34071a;font-weight:700}
+.names input:disabled{opacity:.55}
+.hint{font-size:14px;color:var(--soft);margin-top:8px}
+.rules{background:var(--deep);margin:0 calc(50% - 50vw);padding:32px max(20px,calc(50vw - 520px))}
+.rules ol,.rules ul{padding-left:1.3em;margin:12px 0 0;max-width:44em}.rules li{margin:6px 0}
+.two{display:grid;gap:28px}
+@media(min-width:820px){.top{grid-template-columns:1fr 1.1fr;text-align:left;gap:56px;align-items:center}.pic{justify-self:center;text-align:center}.two{grid-template-columns:1fr 1fr}#try{width:270px}.pic h1,.pic p{text-align:center}}
+</style>
+<section class="top">
+<div class="pic">
+<h1>秒の競り</h1>
+<p class="lead" style="margin-bottom:24px">いちばん長く押した人がバッジを取る。ただし、負けても押した秒数は戻らない。</p>
+<button class="dome" id="try" style="--c:var(--c0);margin-inline:auto">勘で10秒<br>押してみる</button>
+</div>
+<div class="set">
+<h2>みんなのスマホで遊ぶ</h2>
+<p id="inv" hidden>招待されています。名前を入れて「参加」を押してください。</p>
+<label>あなたの名前<input id="me" maxlength="8" autocomplete="nickname" placeholder="8文字まで"></label>
+<button class="go" id="make">部屋を作る</button>
+<form id="joinf"><label>部屋番号<input id="code" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="6けた"></label><button class="go">参加</button></form>
+<p id="err" role="alert"></p>
+<p class="hint">アプリも登録も不要。4人に足りない席はCPUが入ります。名前と秒数は公開の中継サーバーを通るので、ニックネームで遊んでください。</p>
+</div>
+</section>
+<section class="one1"><h2>1台で遊ぶ・CPUと練習</h2>
+<div class="set">
+<fieldset><legend>遊ぶ人数（残りの席はCPU）</legend><div class="opts" data-k="humans"></div></fieldset>
+<fieldset id="modeBox"><legend>入札のしかた</legend><div class="opts" data-k="mode"></div><p class="hint" id="modeHint"></p></fieldset>
+<fieldset><legend>長さ</legend><div class="opts" data-k="len"></div></fieldset>
+<fieldset><legend>自分の残り時間</legend><div class="opts" data-k="clock"></div></fieldset>
+<fieldset><legend>名前</legend><div class="names" id="names"></div></fieldset>
+<button class="go" id="start">この端末で始める</button>
+</div>
+</section>
+<section class="rules two">
+<div><h2>ルール</h2><ol>
+<li>4人が同じ持ち時間でスタート。</li>
+<li>ボタンを押して3カウント。カウント中に離せば見送りで、時間は減らない。</li>
+<li>カウント後は、押している間だけ持ち時間が減る。</li>
+<li>最後まで押していた人がバッジを獲得。発表されるのは落札者と、その秒数だけ。</li>
+<li>全ラウンド後、バッジ最多が優勝、最少が脱落。同数なら残り時間が多い人が上。</li></ol></div>
+<div><h2>4人用に変えたところ</h2><ul>
+<li><b>持ち越し：</b>0.1秒まで同じ、または全員見送りなら流札。バッジは次のラウンドに上乗せ。</li>
+<li><b>最終ラウンドは2個：</b>温存した人に逆転のチャンス。</li>
+<li><b>中間発表：</b>折り返しで、残り時間がいちばん少ない人の名前だけを公開。</li></ul></div>
+</section>
+</main>
+
+<main id="game" hidden>
+<style>
+#game{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:540px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);max-width:1100px;margin:auto}
+#net{background:var(--hot);color:#34071a;text-align:center;font-weight:700;padding:6px}#stage{grid-row:4}.seat{background:var(--c);color:#34071a;min-height:48px;border-radius:12px;display:grid;place-content:center;font-weight:700;font-size:15px;padding:4px}.lob{width:100%;gap:14px}.inv{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}.inv>div:last-child{display:grid;gap:8px;justify-items:center}.qr{width:150px;background:#fff;border-radius:12px;overflow:hidden}.qr svg{display:block;width:100%;height:auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px}
+.bar b{font-size:16px;white-space:nowrap}.bar span{display:flex;gap:6px;flex:none}.bar .sub{padding:0 12px;font-size:14px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 12px 8px}
+.score div{background:var(--c);color:#34071a;border-radius:10px;padding:5px 8px;font-weight:700;font-size:14px;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.score b{display:block;font:400 20px/1.2 "Dela Gothic One",sans-serif}
+#stage{position:relative;display:grid;background:var(--deep);overflow:auto}
+.mid{place-self:center;text-align:center;display:grid;gap:18px;justify-items:center;padding:20px;max-width:34em}
+.big{font-size:clamp(30px,8vw,54px);overflow-wrap:anywhere}
+.secs{font:400 clamp(58px,17vw,120px)/1 "Dela Gothic One",sans-serif;color:var(--hot)}
+.note{background:var(--panel);border-radius:14px;padding:12px 18px}
+.table{display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);height:100%}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.pad{display:grid;place-content:center;justify-items:center;gap:26px;font-weight:700}
+.pad .dome{width:min(30vw,21dvh,220px)}
+.one .pad .dome{width:min(62vw,38dvh,320px)}
+.dome kbd{font:400 26px/1 "Dela Gothic One",sans-serif}
+#msg{text-align:center;padding:8px 12px;background:var(--bg);display:flex;gap:14px;justify-content:center;align-items:center;min-height:68px;flex-wrap:wrap}
+#msg span{font:400 22px/1.25 "Dela Gothic One",sans-serif}
+@media(pointer:coarse){.flip{transform:rotate(180deg)}}
+.log{width:100%;border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums;font-size:15px}
+.log th{font-size:13px;overflow-wrap:anywhere}.log thead th+th{background:var(--c);color:#34071a;border-radius:6px;padding:4px}
+.log td{background:var(--panel);text-align:center;padding:5px 2px;border-radius:6px}.log .w{background:var(--c);color:#34071a;font-weight:900}
+.rank{display:grid;gap:8px;width:100%}.rank div{background:var(--c);color:#34071a;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:700;text-align:left}
+</style>
+<div class="bar"><b id="rd"></b><span><button class="sub" id="snd">音 オン</button> <button class="sub" id="quit">やめる</button></span></div>
+<div class="score" id="score"></div>
+<p id="net" hidden></p>
+<div id="stage" aria-live="polite"></div>
+</main>
+
+<script src="mqtt.min.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LEN={s:{t:450,r:7,n:'さくっと'},m:{t:900,r:9,n:'標準'},l:{t:1800,r:13,n:'じっくり'}};
+const OPT={humans:[[1,'1人'],[2,'2人'],[3,'3人'],[4,'4人']],
+ mode:[['sim','同時に押す'],['pass','順番に回す']],
+ len:Object.entries(LEN).map(([k,v])=>[k,v.n,`${v.t/10}秒・${v.r}回`]),
+ clock:[[false,'残り時間を隠す','体内時計で勝負'],[true,'残り時間を見せる','はじめて向け']]};
+const KEYS=['KeyQ','KeyP','KeyZ','KeyM'],COL=i=>`--c:var(--c${i})`,sec=t=>(t/10).toFixed(1);
+let S={humans:1,mode:'sim',len:'s',clock:false,me:'',names:['あなた','アカリ','ゲン','ミツル'],sound:true};
+try{const o=JSON.parse(localStorage.getItem('byo-seri')||'{}');for(const k in S)if(k in o)S[k]=o[k];if(!LEN[S.len])S.len='s'}catch{}
+const save=()=>{try{localStorage.setItem('byo-seri',JSON.stringify(S))}catch{}};
+let G=null,P=null,timers=[];
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t},clearAll=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
+
+/* 音 */
+let ac;
+const wake=()=>{try{ac??=new AudioContext();ac.resume()}catch{}};
+const beep=(f,d=.12,at=0)=>{if(!S.sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+
+/* 設定画面 */
+function bindOpts(root,after){
+ root.querySelectorAll('.opts').forEach(b=>{const k=b.dataset.k;
+  b.innerHTML=OPT[k].map(([v,n,s],i)=>`<button data-i="${i}" aria-pressed="${S[k]===v}">${n}${s?`<small>${s}</small>`:''}</button>`).join('');
+  b.onclick=e=>{const x=e.target.closest('button');if(x){S[k]=OPT[k][x.dataset.i][0];save();after();root.querySelector(`[data-k=${k}]`)?.children[x.dataset.i]?.focus()}}})}
+function home(){
+ bindOpts($('home'),home);
+ $('modeBox').hidden=S.humans===1;
+ $('modeHint').textContent=S.mode==='sim'?'1台を囲み、各自のボタンを押す。PCは Q・P・Z・M キー。iPadで途切れるときは、4本指ジェスチャを設定でオフに。':'1人ずつ端末を持って入札。だれが参加したか隠せる。押すところは見せないで。';
+ $('names').innerHTML=S.names.map((n,i)=>`<input id="n${i}" style="${COL(i)}" maxlength="8" aria-label="${i+1}人目の名前" value="${esc(n)}">`).join('');
+ S.names.forEach((_,i)=>$('n'+i).oninput=e=>{S.names[i]=e.target.value;save()});
+}
+{const t=$('try');let a=0;
+ const dn=e=>{e.preventDefault();if(a)return;a=performance.now();t.classList.add('on');t.textContent='計測中…'},
+ up=()=>{if(!a)return;const s=(performance.now()-a)/1000;a=0;t.classList.remove('on');const d=Math.abs(s-10);t.innerHTML=`<b>${s.toFixed(1)}秒</b>${d<.15?'ぴったり！':d<1?'かなり正確':s<10?'10秒より早い':'10秒より長い'}`};
+ t.onpointerdown=e=>{dn(e);t.setPointerCapture(e.pointerId)};t.onpointerup=t.onpointercancel=up;t.oncontextmenu=e=>e.preventDefault();
+ t.onkeydown=e=>{if(e.code==='Space'&&!e.repeat)dn(e);else if(e.code==='Space')e.preventDefault()};t.onkeyup=t.onblur=up;}
+
+/* 進行 */
+const L=()=>LEN[G.len],stake=()=>(G.round===L().r?2:1)+G.carry,humans=()=>G.p.filter(p=>!p.cpu);
+function start(){
+ wake();const styles=['even','burst','late'].sort(()=>Math.random()-.5);
+ G={len:S.len,mode:S.humans===1?'sim':S.mode,clock:S.clock,round:1,carry:0,log:[],done:false,
+  p:S.names.map((n,i)=>({i,name:n.trim()||`${i+1}番`,cpu:i>=S.humans,style:styles[i%3],left:LEN[S.len].t,b:0}))};
+ show();round()}
+function show(){const g=!!G;$('home').hidden=g;$('game').hidden=!g;scrollTo(0,0);if(!g)home()}
+function head(){
+ $('rd').textContent=G.done?'結果発表':`${G.round}/${L().r}回目・バッジ${stake()}個`;
+ $('score').innerHTML=G.p.map(p=>`<div style="${COL(p.i)}">${esc(p.name)}<b>${p.b}個</b></div>`).join('');
+ $('snd').textContent=S.sound?'音 オン':'音 オフ'}
+
+/* CPUは自分の残り時間と公開情報だけで決める */
+function cpuBid(p){
+ const n=L().r-G.round+1,s=stake(),R=Math.random,u=(a,b)=>a+(b-a)*R(),prog=G.round/L().r;
+ if(p.left<=0)return 0;
+ if(n===1)return Math.max(1,Math.floor(p.left*(R()<.12?u(.2,.6):u(.8,1))));
+ let f;const share=p.left/(n+1);
+ if(p.style==='even')f=R()<.25?0:u(.7,1.7);
+ else if(p.style==='burst')f=R()<.55?(R()<.6?0:u(.1,.5)):u(1.7,3);
+ else f=prog<.5?(R()<.6?0:u(.3,1.1)):u(1,2.1);
+ if(s>1)f=Math.max(f,.6)*u(1.1,1.6);
+ return Math.min(p.left,Math.floor(share*f))}
+
+function round(){
+ clearAll();head();P={phase:'lobby',bids:[0,0,0,0],held:{},active:new Set(),t0:0};
+ G.p.forEach(p=>{if(p.cpu)P.bids[p.i]=cpuBid(p)});
+ if(G.mode==='pass'){const h=humans(),k=(G.round-1)%h.length;P.q=[...h.slice(k),...h.slice(0,k)];handoff()}
+ else{P.who=humans();pads()}}
+
+function handoff(){
+ const p=P.q.shift();if(!p)return reveal();
+ P.who=[p];P.phase='hand';P.held={};P.active.clear();
+ $('stage').innerHTML=`<div class="mid"><p class="big">${esc(p.name)}さんへ</p><p>端末を渡してください。ほかの人は画面を見ないで。</p>${G.clock?'<p class="note">押す画面に残り時間が出ます</p>':''}<button class="go" id="ok">受け取った</button></div>`;
+ $('ok').onclick=()=>{P.phase='lobby';pads()}}
+
+function pads(){
+ const w=P.who,solo=w.length===1;
+ const pad=(p,f)=>`<div class="pad${f?' flip':''}" style="${COL(p.i)}"><button class="dome" data-p="${p.i}" aria-label="${esc(p.name)}の入札ボタン"><kbd>${solo?'':KEYS[p.i].slice(3)}</kbd></button><div>${esc(p.name)}<span id="c${p.i}">${G.clock?` 残り${sec(p.left)}秒`:''}</span></div></div>`;
+ const cut=w.length>2?2:1,a=solo?[]:w.slice(0,cut),b=solo?w:w.slice(cut);
+ $('stage').innerHTML=`<div class="table${solo?' one':''}" ${solo?'style="grid-template-rows:auto minmax(0,1fr)"':''}>${a.length?`<div class="row">${a.map(p=>pad(p,1)).join('')}</div>`:''}<div id="msg"><span id="m"></span>${solo?'':'<button class="sub" id="force">押した人だけで始める</button>'}</div><div class="row">${b.map(p=>pad(p)).join('')}</div></div>`;
+ msg(solo?'押すと3カウント':'全員で押すとスタート');
+ if(!solo)$('force').onclick=()=>{if(P.phase==='lobby')count()};
+ document.activeElement?.blur?.();
+ document.querySelectorAll('#stage .dome').forEach(d=>{const i=+d.dataset.p;
+  d.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+  d.onpointerdown=e=>{e.preventDefault();try{d.setPointerCapture(e.pointerId)}catch{}press(i)};
+  d.onpointerup=d.onpointercancel=d.onlostpointercapture=()=>release(i);d.oncontextmenu=e=>e.preventDefault()})}
+const msg=t=>{if($('m'))$('m').textContent=t},dome=i=>document.querySelector(`#stage .dome[data-p="${i}"]`);
+
+function press(i){
+ wake();if(!P||P.held[i]||!P.who?.some(p=>p.i===i)||!dome(i)||!['lobby','count'].includes(P.phase))return;
+ P.held[i]=true;dome(i).classList.add('on');
+ if(P.phase==='lobby'&&P.who.every(p=>P.held[p.i]))count()}
+function release(i){
+ if(!P?.held[i])return;P.held[i]=false;dome(i)?.classList.remove('on');
+ if(P.phase==='run'&&P.active.has(i))settle(i,Math.floor((performance.now()-P.t0)/100))}
+function count(){
+ P.phase='count';if($('force'))$('force').hidden=true;
+ let n=3;const tick=()=>{if(n){msg(`${n}　離せば見送り`);beep(520);n--;later(tick,1000)}else run()};tick()}
+function run(){
+ P.phase='run';P.t0=performance.now();beep(1040,.35);msg('計測中');
+ P.who.forEach(p=>{if(P.held[p.i]&&p.left>0)P.active.add(p.i)});
+ if(!P.active.size)return over();
+ timers.push(setInterval(()=>{const e=Math.floor((performance.now()-P.t0)/100);
+  for(const i of [...P.active]){const p=G.p[i];
+   if(G.clock)$('c'+i).textContent=` 残り${sec(Math.max(0,p.left-e))}秒`;
+   if(e>=p.left){settle(i,p.left);if(P.who.length===1){msg('持ち時間切れ');beep(180,.4)}}}},50))}
+function settle(i,t){
+ if(!P.active.delete(i))return;P.bids[i]=Math.min(G.p[i].left,Math.max(1,t));
+ if(!P.active.size)over()}
+function over(){
+ P.phase='over';clearAll();
+ if(G.mode==='pass')later(handoff,700);else{if(P.who.length>1)msg('全員が離した');later(reveal,900)}}
+
+/* 落札の判定。持ち時間・バッジ・持ち越しを更新して、公開してよい内容だけ返す */
+function resolve(b){
+ const s=stake(),mx=Math.max(...b),top=G.p.filter(p=>b[p.i]===mx),win=mx>0&&top.length===1?top[0]:null,last=G.round===L().r;
+ G.p.forEach(p=>p.left-=b[p.i]);if(win)win.b+=s;G.carry=win?0:s;G.log.push({b:[...b],w:win?win.i:-1});
+ const broke=!last&&G.p.every(p=>p.left<=0),end=last||broke;let half='';
+ if(!end&&G.round===Math.ceil(L().r/2)){const m=Math.min(...G.p.map(p=>p.left));half=G.p.filter(p=>p.left===m).map(p=>p.name).join('・')}
+ if(end)G.done=true;else G.round++;
+ return{w:win?win.i:-1,t:mx,s,half,end,broke}}
+const lastHTML=(l,name,i)=>`<div class="mid">${l.w>=0?`<p class="big" style="color:var(--c${i})">${esc(name)}</p><p class="secs">${sec(l.t)}<small style="font-size:.4em">秒</small></p><p>バッジ${+l.s}個を獲得</p>`:`<p class="big">流札</p><p>${l.t?`トップが${sec(l.t)}秒で並びました。`:'全員が見送りました。'}${l.end?'バッジは誰のものにもなりません。':`バッジ${+l.s}個は次の回へ持ち越し。`}</p>`}${l.half?`<p class="note"><b>中間発表</b><br>残り時間がいちばん少ないのは ${esc(l.half)}</p>`:''}${l.broke?'<p class="note">全員の持ち時間がなくなりました</p>':''}`;
+const fanfare=l=>{if(l.w>=0){beep(660,.15);beep(880,.15,.14);beep(1320,.4,.28)}else beep(200,.5)};
+function reveal(){
+ clearAll();P.phase='reveal';const l=resolve(P.bids);
+ $('stage').innerHTML='<div class="mid"><p class="big">落札者は…</p></div>';beep(300,.5);
+ later(()=>{head();$('rd').textContent=`${G.log.length}回目の結果`;
+  $('stage').innerHTML=lastHTML(l,G.p[l.w]?.name,l.w)+`<button class="go" id="nx">${l.end?'最終結果を見る':`${G.round}回目へ`}</button></div>`;
+  fanfare(l);$('nx').onclick=l.end?result:round},1300)}
+function resultHTML(ps,log,foot){
+ const r=[...ps].sort((a,b)=>b.b-a.b||b.left-a.left),same=(a,b)=>a.b===b.b&&a.left===b.left;
+ return `<div class="mid" style="width:100%;place-self:start center"><p class="big">${same(r[0],r[1])?'同率優勝！':`${esc(r[0].name)}の優勝`}</p>
+ <div class="rank">${r.map((p,k)=>`<div style="${COL(p.i)}"><span>${r.findIndex(q=>same(p,q))+1}位　${esc(p.name)}${k===3&&!same(p,r[2])?'（脱落）':''}</span><span>${+p.b}個・残り${sec(p.left)}秒</span></div>`).join('')}</div>
+ <h2>全員の入札を公開</h2><table class="log"><thead><tr><th>回</th>${ps.map(p=>`<th style="${COL(p.i)}">${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${log.map((l,k)=>`<tr><th>${k+1}</th>${l.b.map((t,i)=>`<td${l.w===i?` class="w" style="${COL(i)}"`:''}>${t?sec(t):'見送り'}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">${foot}</div></div>`}
+function result(){
+ clearAll();P=null;G.done=true;head();
+ $('stage').innerHTML=resultHTML(G.p,G.log,'<button class="go" id="again">もう一度</button><button class="sub" id="back" style="min-height:56px">設定に戻る</button>');
+ $('again').onclick=start;$('back').onclick=leave}
+function leave(){if(N)return netLeave();clearAll();G=P=null;show()}
+
+$('start').onclick=start;
+$('snd').onclick=()=>{S.sound=!S.sound;save();wake();$('snd').textContent=S.sound?'音 オン':'音 オフ'};
+{const q=$('quit');let t;q.onclick=()=>{if(q.dataset.y||!N&&G?.done&&!P){delete q.dataset.y;q.textContent='やめる';clearTimeout(t);return leave()}q.dataset.y=1;q.textContent='本当に？';t=setTimeout(()=>{delete q.dataset.y;q.textContent='やめる'},2500)}}
+const keyOf=e=>{if(!P?.who||!['lobby','count','run'].includes(P.phase))return -1;if(P.who.length===1)return e.code==='Space'?P.who[0].i:-1;const i=KEYS.indexOf(e.code);return P.who.some(p=>p.i===i)?i:-1};
+addEventListener('keydown',e=>{const i=keyOf(e);if(i>=0){e.preventDefault();if(!e.repeat)press(i)}});
+addEventListener('keyup',e=>{const i=keyOf(e);if(i>=0){e.preventDefault();release(i)}});
+const drop=()=>{if(P)for(const i in P.held)release(+i)};
+addEventListener('blur',drop);document.addEventListener('visibilitychange',()=>document.hidden&&drop());
+
+/* ===== みんなのスマホで対戦 =====
+   部屋を作った人の端末が進行役。公開MQTT中継2か所に同時につなぎ、片方が落ちても続けられる。
+   秒数は各自の端末で測るので、回線の速さは勝敗に関係しない。 */
+const BROKERS=location.hostname==='localhost'?['ws://localhost:9001']:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+let N=null,lock;
+const now=()=>Date.now(),AWAY=10000;
+const ss={get(){try{return JSON.parse(sessionStorage.getItem('byo-net'))}catch{return null}},set(o){try{o?sessionStorage.setItem('byo-net',JSON.stringify(o)):sessionStorage.removeItem('byo-net')}catch{}}};
+const awake=async()=>{try{if(N&&!document.hidden)lock=await navigator.wakeLock?.request('screen')}catch{}};
+const topic=x=>`byo-seri/v1/${N.room}/${x}`;
+function pub(x,o){o.n=N.n=Math.max(N.n+1,now());const m=JSON.stringify(o);N.cs.forEach(c=>c.connected&&c.publish(topic(x),m))}
+
+function enter(room,host,keep){
+ clearAll();N={room,host,id:keep?.id||Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>x.toString(36)).join(''),name:(S.me||'').trim()||(host?'ホスト':'ゲスト'),n:0,last:{},cs:[],v:null,vt:now(),me:null,held:false,bid:null,rid:null,key:'',t:[]};
+ P=null;
+ if(host){G=keep?.G||{net:true,game:1,len:S.len,clock:S.clock,round:1,carry:0,log:[],done:false,p:[],phase:'lobby',at:now(),last:null};G.p.forEach(p=>p.seen=now())}else G=null;
+ keepNet();$('home').hidden=true;$('game').hidden=false;scrollTo(0,0);netDraw();awake();
+ const x=N;
+ for(const u of BROKERS){const c=mqtt.connect(u,{clientId:'bs'+Math.random().toString(36).slice(2,12),keepalive:20,reconnectPeriod:1500,connectTimeout:8000});x.cs.push(c);
+  c.on('connect',()=>{if(N!==x)return;c.subscribe(host?[topic('h')]:[topic('s'),topic('p/'+x.id)],()=>{if(N===x){sendMe();if(host)push()}});netNote()});
+  c.on('close',()=>N===x&&netNote());c.on('error',()=>{});
+  c.on('message',(t,b)=>{if(N!==x)return;let o;try{o=JSON.parse(b.toString())}catch{return}
+   if(!o||typeof o!=='object'||typeof o.n!=='number')return;
+   const k=host?String(o.id):t;if(o.n<=(x.last[k]||0))return;x.last[k]=o.n;
+   if(host)hostGet(o);else if(t.endsWith('/s'))setV(o);else{x.me=o;if(o.full)netDraw();else if(x.v)netDraw()}})}
+ x.t.push(setInterval(()=>{sendMe();netNote()},1500));
+ if(host)x.t.push(setInterval(hostTick,1000));
+ if(host){sendMe();push()}}
+function keepNet(){if(N)ss.set({room:N.room,host:N.host,id:N.id,G:N.host?G:undefined})}
+function netLeave(){
+ const x=N;if(!x)return;if(x.host)pub('s',{phase:'closed'});else pub('h',{id:x.id,bye:1});
+ x.t.forEach(clearInterval);clearAll();N=null;G=P=null;ss.set(null);setTimeout(()=>x.cs.forEach(c=>c.end(true)),300);try{lock?.release()}catch{}
+ history.replaceState(null,'',location.pathname);show()}
+function sendMe(){if(!N)return;const o={id:N.id,name:N.name,rid:N.rid,held:N.held,bid:N.bid};N.host?hostGet(o):pub('h',o)}
+
+/* --- 進行役 --- */
+const rid=()=>G.game*100+G.round,hs=()=>G.p.filter(p=>!p.cpu),isOn=p=>p.id===N.id||now()-p.seen<AWAY;
+function hostGet(o){
+ if(typeof o.id!=='string'||o.id.length>40)return;
+ const name=String(o.name??'').trim().slice(0,8)||'ゲスト';let p=G.p.find(p=>p.id===o.id),ch=false;
+ if(o.bye){if(p){if(G.phase==='lobby')G.p=G.p.filter(q=>q!==p);else p.seen=0;if(G.phase==='ready')allHeld();push()}return}
+ if(!p){
+  if(G.phase==='lobby'&&G.p.length<4){p={id:o.id,name,cpu:false,left:LEN[G.len].t,b:0,held:false,bid:null,seen:now()};G.p.push(p);beep(780,.12)}
+  else{p=hs().find(q=>!isOn(q)&&q.name===name);if(!p)return pub('p/'+o.id,{full:1});p.id=o.id}
+  ch=true}
+ if(!isOn(p))ch=true;p.seen=now();
+ if(G.phase==='lobby'&&p.name!==name){p.name=name;ch=true}
+ if(o.rid===rid()){
+  if(G.phase==='ready'&&p.held!==!!o.held){p.held=!!o.held;ch=true;if(allHeld())return}
+  if(G.phase==='count'&&p.bid===null&&Number.isInteger(o.bid)){p.bid=Math.min(p.left,Math.max(0,o.bid));if(allBids())return}}
+ if(ch)push()}
+function allHeld(){const h=hs().filter(isOn);if(G.phase==='ready'&&h.length&&h.every(p=>p.held)){toCount();return true}return false}
+function toCount(){G.phase='count';G.at=now();push()}
+function allBids(){if(G.phase!=='count'||G.p.some(p=>p.bid===null))return false;
+ G.last=resolve(G.p.map(p=>p.bid));G.phase='reveal';G.at=now();push();return true}
+function toReady(){G.phase='ready';G.at=now();G.p.forEach(p=>{p.held=false;p.bid=p.cpu?cpuBid(p):null});push()}
+function netStart(){
+ const cpu=['アカリ','ゲン','ミツル','サヨ'],st=['even','burst','late'].sort(()=>Math.random()-.5);
+ G.p=hs();for(let k=0;G.p.length<4;k++)G.p.push({cpu:true,name:cpu[k]+'(CPU)',style:st[k%3]});
+ Object.assign(G,{round:1,carry:0,log:[],done:false,last:null});G.p.forEach((p,i)=>{p.i=i;p.left=LEN[G.len].t;p.b=0});toReady()}
+function toLobby(){G.game++;G.phase='lobby';G.done=false;G.round=1;G.log=[];G.p=hs();G.p.forEach(p=>p.b=0);push()}
+function hostTick(){
+ if(!N?.host)return;const t=now();
+ if(G.phase==='lobby'){const k=G.p.length;G.p=G.p.filter(p=>p.id===N.id||t-p.seen<60000);if(G.p.length!==k)push()}
+ if(G.phase==='ready'&&allHeld())return;
+ if(G.phase==='count'){hs().forEach(p=>{if(p.bid===null&&(!isOn(p)&&t-G.at>AWAY||t-G.at>9000+p.left*100))p.bid=0});if(allBids())return}
+ if((N.beat=!N.beat))push()}
+function push(){
+ if(!N?.host)return;const r=G.phase;
+ G.p.forEach((p,i)=>{p.i=i;if(p.cpu)return;const m={i,left:p.left,rid:rid()};if(p.id===N.id)N.me=m;else pub('p/'+p.id,m)});
+ const on=hs().filter(isOn),v={phase:r,rid:rid(),round:G.round,done:G.log.length,r:L().r,len:G.len,clock:G.clock,stake:stake(),ready:on.filter(p=>p.held).length,need:on.length,age:now()-G.at,
+  p:G.p.map(p=>({name:p.name,cpu:p.cpu,b:p.b,on:p.cpu||isOn(p)})),last:r==='reveal'?G.last:null};
+ if(r==='result')v.final={log:G.log,left:G.p.map(p=>p.left)};
+ pub('s',v);keepNet();setV(v)}
+
+/* --- 全員の画面 --- */
+function setV(v){
+ N.v=v;N.vt=now();
+ if(v.phase==='closed'){netDraw();return}
+ if(v.rid!==N.rid){N.rid=v.rid;N.held=false;N.bid=null;N.act=false;N.st=''}
+ if(v.phase==='count'&&N.cnt!==v.rid&&N.me&&!N.me.full){N.cnt=v.rid;netDraw();netCount(v.age);return}
+ netDraw()}
+function netHead(){
+ const v=N.v;$('snd').textContent=S.sound?'音 オン':'音 オフ';
+ if(!v?.p||v.phase==='lobby'){$('rd').textContent='部屋 '+N.room;$('score').innerHTML='';return}
+ $('rd').textContent=v.phase==='result'?'結果発表':v.phase==='reveal'?`${v.done}回目の結果`:`${v.round}/${v.r}回目・バッジ${v.stake}個`;
+ $('score').innerHTML=v.p.map((p,i)=>`<div style="${COL(i)}${p.on?'':';opacity:.45'}">${N.me?.i===i?'★':''}${esc(p.name)}<b>${+p.b}個</b></div>`).join('')}
+function netNote(){
+ if(!N)return;const up=N.cs.some(c=>c.connected),stale=!N.host&&N.v&&N.v.phase!=='closed'&&now()-N.vt>8000;
+ $('net').hidden=up&&!stale;$('net').textContent=!up?'通信につないでいます…':'部屋を作った人の画面を待っています…'}
+const wait=t=>`<div class="mid"><p class="big">${t}</p></div>`;
+function netDraw(){
+ const v=N.v,me=N.me,h=N.host,st=$('stage');netHead();netNote();
+ const key=[v?.phase,v?.rid,me?.full,me?.i,v?.phase==='lobby'?JSON.stringify([v.p,v.len,v.clock]):''].join('|');
+ if(key===N.key){if(v?.phase==='ready')readyMsg();return}
+ N.key=key;
+ if(me?.full){st.innerHTML=`<div class="mid"><p class="big">入れませんでした</p><p>満員か、もう始まっています。次のゲームの前に入り直してください。</p><button class="go" id="bk">戻る</button></div>`;$('bk').onclick=netLeave;return}
+ if(!v){st.innerHTML=wait('部屋を探しています')+'';return}
+ if(v.phase==='closed'){st.innerHTML=`<div class="mid"><p class="big">部屋が閉じました</p><button class="go" id="bk">戻る</button></div>`;$('bk').onclick=netLeave;return}
+ if(v.phase==='lobby')return lobby(v);
+ if(v.phase==='ready'||v.phase==='count'){
+  if(!me){st.innerHTML=wait('準備中');return}
+  if(!dome(me.i)||N.padr!==v.rid){N.padr=v.rid;
+   st.innerHTML=`<div class="table one" style="grid-template-rows:auto minmax(0,1fr)"><div id="msg"><span id="m"></span></div><div class="row"><div class="pad" style="${COL(me.i)}"><button class="dome" data-p="${me.i}" aria-label="入札ボタン"></button><div>${v.clock?`<span id="lf">残り${sec(me.left)}秒</span>`:'押し続けて入札'}</div>${h?'<button class="sub" id="force">待たずに始める</button>':''}</div></div></div>`;
+   const d=dome(me.i);d.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+   d.onpointerdown=e=>{e.preventDefault();try{d.setPointerCapture(e.pointerId)}catch{}netPress()};
+   d.onpointerup=d.onpointercancel=d.onlostpointercapture=netRelease;d.oncontextmenu=e=>e.preventDefault();
+   if(h)$('force').onclick=()=>G.phase==='ready'&&toCount();document.activeElement?.blur?.()}
+  if(v.phase==='ready')readyMsg();else if($('force'))$('force').style.visibility='hidden';
+  return}
+ if(v.phase==='reveal'){
+  st.innerHTML=wait('落札者は…');beep(300,.5);clearAll();
+  const k=N.key;later(()=>{if(N?.key!==k)return;const l=v.last;
+   st.innerHTML=lastHTML(l,v.p[l.w]?.name,l.w)+(h?`<button class="go" id="nx">${l.end?'最終結果を見る':`${v.round}回目へ`}</button>`:'<p>部屋を作った人が次へ進めます</p>')+'</div>';
+   fanfare(l);if(h)$('nx').onclick=()=>{if(G.phase!=='reveal')return;if(G.done){G.phase='result';push()}else toReady()}},1300);return}
+ if(v.phase==='result'&&v.final){
+  st.innerHTML=resultHTML(v.p.map((p,i)=>({i,name:p.name,b:p.b,left:v.final.left[i]})),v.final.log,h?'<button class="go" id="again">同じメンバーでもう一度</button><button class="sub" id="back" style="min-height:56px">待合室へ</button>':'<p>部屋を作った人が次のゲームを始められます</p>');
+  if(h){$('again').onclick=()=>{toLobby();netStart()};$('back').onclick=toLobby}}}
+function readyMsg(){const v=N.v;msg(N.held?`あと${Math.max(0,v.need-v.ready)}人を待っています`:v.ready?`${v.ready}/${v.need}人が押しています`:'全員で押すとスタート')}
+function lobby(v){
+ const h=N.host,url=location.origin+location.pathname+'?r='+N.room;
+ let q='';if(h)try{const c=qrcode(0,'M');c.addData(url);c.make();q=c.createSvgTag({cellSize:5,margin:12,scalable:true})}catch{}
+ $('stage').innerHTML=`<div class="mid lob">${h?`<div class="inv"><div class="qr">${q}</div><div><p>カメラで読み取るか、番号を入力</p><p class="secs" style="font-size:44px">${N.room}</p><button class="go" id="shr">LINEなどで招待</button></div></div>`:'<p class="big">参加しました</p>'}
+ <div class="names" style="width:100%">${[0,1,2,3].map(i=>{const p=v.p[i];return `<div class="seat" style="${p?COL(i):'--c:var(--panel);color:var(--soft)'}${p&&!p.on?';opacity:.5':''}">${p?(N.me?.i===i?'★':'')+esc(p.name)+(p.on?'':'（離席中）'):'空き（CPU）'}</div>`}).join('')}</div>
+ ${h?`<div class="opts" data-k="len" style="width:100%"></div><div class="opts" data-k="clock" style="width:100%"></div><button class="go" id="ns">${v.p.length}人で始める</button>`:`<p>${LEN[v.len]?`${LEN[v.len].t/10}秒・${LEN[v.len].r}回`:''}　残り時間は${v.clock?'見える':'見えない'}</p><p>部屋を作った人が始めるのを待っています</p>`}</div>`;
+ if(!h)return;
+ bindOpts($('stage'),()=>{G.len=S.len;G.clock=S.clock;push()});
+ $('ns').onclick=()=>{wake();netStart()};
+ $('shr').onclick=async()=>{wake();const b=$('shr');try{if(navigator.share)await navigator.share({title:'秒の競り',text:`「秒の競り」で対戦しよう。部屋番号 ${N.room}`,url});else{await navigator.clipboard.writeText(url);b.textContent='リンクをコピーしました'}}catch(e){if(e.name!=='AbortError')b.textContent='番号を伝えてください'}}}
+
+/* --- 押す --- */
+function netPress(){wake();const v=N?.v;if(!v||N.held||N.bid!==null||N.act||!(v.phase==='ready'||N.st==='count'))return;N.held=true;dome(N.me.i)?.classList.add('on');sendMe();if(N.v.phase==='ready')readyMsg()}
+function netRelease(){
+ if(!N?.held)return;N.held=false;dome(N.me?.i)?.classList.remove('on');
+ if(N.act)netBid(Math.max(1,Math.floor((performance.now()-N.t0)/100)));else{sendMe();if(N.v.phase==='ready')readyMsg()}}
+function netBid(t,m){N.act=false;N.st='sent';clearAll();N.bid=Math.min(N.me.left,t);msg(m||'入札しました。発表を待っています');sendMe()}
+function netCount(age){
+ clearAll();if(age>2500)return netBid(0,'この回は見送りです');
+ N.st='count';let n=3;
+ const tick=()=>{if(!N)return;if(n){msg(`${n}　離せば見送り`);beep(520);n--;later(tick,1000);return}
+  if(!N.held||N.me.left<=0)return netBid(0,N.me.left<=0?'持ち時間がありません':'見送りました。発表を待っています');
+  N.st='run';N.act=true;N.t0=performance.now();beep(1040,.35);msg('計測中');
+  timers.push(setInterval(()=>{const e=Math.floor((performance.now()-N.t0)/100);if($('lf'))$('lf').textContent=`残り${sec(Math.max(0,N.me.left-e))}秒`;if(N.act&&e>=N.me.left){beep(180,.4);netBid(N.me.left,'持ち時間切れ')}},50))};
+ tick()}
+addEventListener('keydown',e=>{if(N&&e.code==='Space'&&N.v&&['ready','count'].includes(N.v.phase)){e.preventDefault();if(!e.repeat)netPress()}});
+addEventListener('keyup',e=>{if(N&&e.code==='Space')netRelease()});
+addEventListener('blur',netRelease);
+document.addEventListener('visibilitychange',()=>{if(!N)return;if(document.hidden)netRelease();else{N.cs.forEach(c=>c.connected||c.reconnect());awake();sendMe()}});
+
+/* --- 入口 --- */
+{const me=$('me'),code=$('code'),bad=t=>{$('err').textContent=t};me.value=S.me||'';me.oninput=()=>{S.me=me.value;save()};
+ const ok=()=>{wake();if(me.value.trim())return true;bad('先に名前を入れてください');me.focus();return false};
+ $('make').onclick=()=>{if(ok())enter(String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000),true)};
+ $('joinf').onsubmit=e=>{e.preventDefault();const c=code.value.normalize('NFKC').replace(/\D/g,'');if(!ok())return;if(c.length!==6)return bad('部屋番号は6けたの数字です');enter(c,false)};
+ const r=new URLSearchParams(location.search).get('r')||'';
+ if(/^\d{6}$/.test(r)){code.value=r;$('make').hidden=true;$('try').hidden=true;$('inv').hidden=false}}
+
+home();{const k=ss.get();if(k&&/^\d{6}$/.test(k.room))enter(k.room,k.host,k)}
+}
+</script>
+</body>
+</html>
